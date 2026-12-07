@@ -147,7 +147,7 @@ class PostgresRepo(Repo):
     """PostgreSQL adapter with the same interface as SqliteRepo.
 
     Expected env: POSTGRES_DSN (e.g. "host=localhost dbname=factory user=app password=app").
-    Schema must be created beforehand (see docs/REQUIREMENTS_TRACE.md or the _SCHEMA DDL above).
+    Schema must be created beforehand (see the _SCHEMA DDL in this file).
     """
 
     def __init__(self, dsn):

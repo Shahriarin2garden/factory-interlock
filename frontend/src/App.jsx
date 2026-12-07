@@ -212,7 +212,7 @@ export default function App() {
         <form id="newj-form" className="row" onSubmit={createJunction} style={{ margin: 0 }}>
           <input id="nid-in" placeholder="id e.g. B" size="5" required pattern="[A-Za-z0-9_-]{1,32}" />
           <input id="nname-in" placeholder="name" size="12" required />
-          <button type="submit">Create junction</button>
+          <button type="submit" disabled={busy > 0}>Create junction</button>
         </form>
         <span id="conn-status" className="badge">{offline ? 'offline' : 'live'}</span>
         <span id="busy" className="mut">{busy > 0 ? 'working...' : ''}</span>
@@ -246,29 +246,29 @@ export default function App() {
             <select id="vt-sel">
               <option>EMPLOYEE_VEHICLE</option><option>FORKLIFT</option><option>TRUCK</option><option>EMERGENCY</option>
             </select>
-            <button data-a="arrive" className="pri" onClick={() => handleAction('arrive')}>Vehicle arrives</button>
-            <button data-a="clear" onClick={() => handleAction('clear')}>Clear next in queue</button>
-            <button data-a="emergency" className="bad" onClick={() => handleAction('emergency')}>Emergency arrives</button>
+            <button data-a="arrive" className="pri" disabled={busy > 0} onClick={() => handleAction('arrive')}>Vehicle arrives</button>
+            <button data-a="clear" disabled={busy > 0} onClick={() => handleAction('clear')}>Clear next in queue</button>
+            <button data-a="emergency" className="bad" disabled={busy > 0} onClick={() => handleAction('emergency')}>Emergency arrives</button>
           </div>
           <div className="row">
             <span className="mut">Manual</span>
             <input id="dur-in" type="number" value="30" min="1" max="300" style={{ width: 70 }} />
             <input id="op-in" value="op-1" size="6" />
-            <button data-a="manual" className="warn" onClick={() => handleAction('manual')}>Manual green for direction</button>
-            <button data-a="auto" onClick={() => handleAction('auto')}>Return to automatic</button>
-            <button data-a="reset" onClick={() => handleAction('reset')}>Reset fault</button>
+            <button data-a="manual" className="warn" disabled={busy > 0} onClick={() => handleAction('manual')}>Manual green for direction</button>
+            <button data-a="auto" disabled={busy > 0} onClick={() => handleAction('auto')}>Return to automatic</button>
+            <button data-a="reset" disabled={busy > 0} onClick={() => handleAction('reset')}>Reset fault</button>
           </div>
           <div className="row">
             <span className="mut">Controller</span>
-            <button data-a="ack" onClick={() => handleAction('ack')}>ACK</button>
-            <button data-a="nack" className="bad" onClick={() => handleAction('nack')}>NACK</button>
-            <button data-a="dack" onClick={() => handleAction('dack')}>Delayed ACK 2s</button>
-            <button data-a="offline" className="bad" onClick={() => handleAction('offline')}>OFFLINE</button>
-            <button data-a="online" onClick={() => handleAction('online')}>ONLINE</button>
+            <button data-a="ack" disabled={busy > 0} onClick={() => handleAction('ack')}>ACK</button>
+            <button data-a="nack" className="bad" disabled={busy > 0} onClick={() => handleAction('nack')}>NACK</button>
+            <button data-a="dack" disabled={busy > 0} onClick={() => handleAction('dack')}>Delayed ACK 2s</button>
+            <button data-a="offline" className="bad" disabled={busy > 0} onClick={() => handleAction('offline')}>OFFLINE</button>
+            <button data-a="online" disabled={busy > 0} onClick={() => handleAction('online')}>ONLINE</button>
             <label className="mut"><input id="auto-ack" type="checkbox" checked /> auto-ACK</label>
           </div>
           <div className="row">
-            <button data-a="stress" className="pri" onClick={() => handleAction('stress')}>Concurrent Stress Test</button>
+            <button data-a="stress" className="pri" disabled={busy > 0} onClick={() => handleAction('stress')}>Concurrent Stress Test</button>
             <span className="mut">Truck + Emergency + 2 manual overrides + Forklift, fired at once</span>
           </div>
           <div id="result" className="mut"></div>
@@ -287,7 +287,7 @@ export default function App() {
             <select id="fmode" value={fMode} onChange={(e) => setFMode(e.target.value)}>
               <option value="">all modes</option><option>AUTOMATIC</option><option>MANUAL</option><option>EMERGENCY</option><option>DEGRADED</option>
             </select>
-            <button onClick={loadHistory}>Refresh</button>
+            <button onClick={loadHistory} disabled={busy > 0}>Refresh</button>
           </div>
           <div className="scroll">
             <table>

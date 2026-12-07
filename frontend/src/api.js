@@ -20,7 +20,7 @@ export function openSSE(junctionId, onMessage, onError) {
   es.onmessage = (e) => {
     try { onMessage(JSON.parse(e.data)); } catch (_) { onMessage(e.data); }
   };
-  es.onerror = (err) => { onError(err); es.close(); };
+  es.onerror = (err) => { onError(err); };
   return es;
 }
 
