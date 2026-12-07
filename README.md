@@ -1,6 +1,6 @@
 # Factory Floor Traffic & Bay Interlock System
 
-Backend-first implementation of the CSI Smart Tech intern assessment (V3). The full assignment text is in [`docs/ASSESSMENT_SPEC.md`](docs/ASSESSMENT_SPEC.md). Requirement-to-code mapping is in [`docs/REQUIREMENTS_TRACE.md`](docs/REQUIREMENTS_TRACE.md). API examples are in [`docs/API.md`](docs/API.md). The submission summary and checklist are in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
+Backend-first implementation of the CSI Smart Tech intern assessment (V3). The full assignment text is in [`docs/ASSESSMENT_SPEC.md`](docs/ASSESSMENT_SPEC.md). API examples are in [`docs/API.md`](docs/API.md). The submission summary and checklist are in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Run it
 
@@ -40,8 +40,7 @@ backend/app/mqtt.py        optional MQTT telemetry transport (bonus)
 backend/app/api.py, schemas.py, main.py   transport layer (FastAPI) including the SSE stream
 backend/tests/        pytest suite
 frontend/             React + Vite operator console (src/), built into dist/ and served by the backend
-docs/                 spec, API doc, requirement trace
-AGENTS.md             rules for AI agents continuing this project
+docs/                 spec, API doc, submission notes
 ```
 
 ## 1. Architecture & Concurrency Strategy
@@ -176,4 +175,4 @@ The project was built with heavy AI assistance and human review. This section re
   - Command idempotency keys, bounded vehicle sequence tombstones with pruning, and an optional MQTT telemetry transport.
   - New/updated pytest coverage for concurrency retry, idempotency, pruning, SSE and the MQTT guard.
 - Verification done by the agent: `pytest -q` (24 passing) for the backend and `npm run build` for the frontend. The Postgres adapter and MQTT transport are covered by unit-level guards only; they were not exercised against a live Postgres server or MQTT broker in this environment (none was available), so treat them as code-complete but integration-untested.
-- A human should still do the final review pass (requirements vs `docs/REQUIREMENTS_TRACE.md`, a live smoke test of the console, and confirming the tool list above matches their own record before submitting).
+- A human should still do the final review pass (requirements vs the spec, a live smoke test of the console, and confirming the tool list above matches their own record before submitting).
