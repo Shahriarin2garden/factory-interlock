@@ -1,6 +1,6 @@
 # API Reference (curl collection)
 
-Base URL `http://localhost:8000`. Errors use `{"error": {"code": "...", "message": "..."}}`. Interactive docs: `/docs` (Swagger).
+Base URL `http://localhost:8000`. Errors use `{"error": {"code": "...", "message": "..."}}`. Interactive docs: `/docs` (Swagger). A ready-to-import Postman collection covering every endpoint is in [`factory-interlock.postman_collection.json`](factory-interlock.postman_collection.json).
 
 ```bash
 # health
