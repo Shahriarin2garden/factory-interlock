@@ -166,7 +166,7 @@ Next:
 
 ## 6. AI / Tool Usage
 
-The project was built with heavy AI assistance and human review. This section records it honestly.
+The project was built with heavy AI assistance and human review. This section records it honestly; a fuller per-area breakdown is in [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
 
 - Baseline: the original scaffold (architecture split, first engine, tests, vanilla-JS console and docs) was drafted with Claude (Anthropic) from the assessment PDF.
 - Current revision: an AI coding agent (opencode) implemented the remaining roadmap items end to end:
